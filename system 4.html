@@ -1,0 +1,1090 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>النظام الموحد</title>
+
+<style>
+body{margin:0;font-family:system-ui;background:#f3f3f3}
+.tabs{display:flex;background:#111827}
+.tabs button{
+  flex:1;
+  padding:14px;
+  border:none;
+  background:#1f2937;
+  color:#fff;
+  font-weight:bold;
+  cursor:pointer;
+  font-size:15px;
+}
+.tabs button.active{background:#0ea5e9}
+.tab-content{display:none}
+.tab-content.active{display:block}
+iframe{width:100%;height:100vh;border:none;background:#fff}
+</style>
+</head>
+
+<body>
+
+<div class="tabs">
+  <button class="active" onclick="showTab('invoice',this)">فاتورة ضريبية</button>
+  <button onclick="showTab('expenses',this)">سجل المصاريف</button>
+</div>
+
+<div id="invoice" class="tab-content active">
+  <iframe srcdoc='<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>فاتورة ضريبية | Tax Invoice</title>
+  <style>
+    :root{
+      --border:#d9d9d9;
+      --muted:#6b7280;
+      --bg:#ffffff;
+      --panel:#f7f7f7;
+      --head:#efefef;
+      --accent:#ffe66a;
+      --dark:#111827;
+      --brand:#0ea5e9;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, "Noto Naskh Arabic", "Noto Kufi Arabic", Tahoma, sans-serif;
+      color:var(--dark);
+      background:#fafafa;
+    }
+    .app{max-width:1100px;margin:18px auto;padding:0 14px 24px}
+
+    /* UI (لا يطبع) */
+    .topbar{
+      display:flex;gap:10px;align-items:center;justify-content:space-between;
+      flex-wrap:wrap;margin-bottom:14px
+    }
+    .title{display:flex;flex-direction:column;gap:4px}
+    .title h1{margin:0;font-size:18px;font-weight:900}
+    .title p{margin:0;color:var(--muted);font-size:13px}
+    .actions{display:flex;gap:8px;flex-wrap:wrap}
+    button{
+      border:1px solid var(--border);background:#fff;padding:9px 12px;border-radius:10px;
+      cursor:pointer;font-weight:800;font-size:13px
+    }
+    button.primary{background:var(--brand);color:#fff;border-color:var(--brand)}
+    button.danger{background:#fff;color:#b91c1c;border-color:#f2b8b8}
+    .hint{font-size:12px;color:var(--muted)}
+
+    .layout{display:grid;grid-template-columns:360px 1fr;gap:14px;align-items:start}
+    @media (max-width:980px){.layout{grid-template-columns:1fr}}
+
+    .card{background:var(--bg);border:1px solid var(--border);border-radius:14px;overflow:hidden}
+    .card .card-h{
+      background:var(--panel);padding:10px 12px;border-bottom:1px solid var(--border);
+      display:flex;align-items:center;justify-content:space-between;gap:8px
+    }
+    .card .card-h b{font-size:13px}
+    .card .card-b{padding:12px}
+    label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}
+    input, textarea, select{
+      width:100%;border:1px solid var(--border);padding:9px 10px;border-radius:10px;
+      font-size:13px;background:#fff;outline:none
+    }
+    textarea{min-height:64px;resize:vertical}
+    .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+    .ltr{direction:ltr;text-align:left}
+    .muted{color:var(--muted)}
+    .mini{font-size:12px;color:var(--muted)}
+
+    /* INVOICE */
+    .sheet-wrap{padding:14px}
+    .sheet{background:#fff;border:1px solid var(--border);border-radius:14px;overflow:hidden}
+
+    /* Header */
+    .inv-header{
+      display:grid;
+      grid-template-columns: 1fr 420px 1fr;
+      gap:18px;
+      padding:16px 44px;
+      border-bottom:1px solid var(--border);
+      align-items:start;
+    }
+    .supplier-box{font-size:12.5px;line-height:1.55}
+    .supplier-box.en{direction:ltr;text-align:left;justify-self:start}
+    .supplier-box.ar{direction:rtl;text-align:right;justify-self:end}
+    .supplier-box .name{font-weight:900}
+    .supplier-box .line{display:block; width:100%}
+    .supplier-box .line b{font-weight:900}
+
+    .brandbox{
+      display:flex;align-items:center;justify-content:center;
+      border:none;
+      border-radius:0;
+      height:170px;
+      overflow:hidden;background:transparent;
+      padding:0;
+    }
+    .brandbox img{max-width:100%;max-height:100%;display:block}
+    .brandbox .ph{color:var(--muted);font-weight:800}
+
+    /* Title */
+    .inv-title{
+      text-align:center;
+      padding:12px 14px 6px
+    }
+    .inv-title .ar,
+    .inv-title .en{
+      margin:0;
+      width:100%;
+      display:block;
+      text-align:center;
+    }
+    .inv-title .ar{font-size:22px;font-weight:900}
+    .inv-title .en{margin-top:4px;font-weight:800;direction:ltr}
+
+    .meta-grid{
+      display:grid;grid-template-columns:1fr 1fr;gap:0;
+      border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+    }
+    .meta-row{
+      display:grid;grid-template-columns:170px 1fr;
+      border-bottom:1px solid var(--border);min-height:34px
+    }
+    .meta-row:last-child{border-bottom:none}
+    .meta-label{
+      background:var(--head);border-left:1px solid var(--border);
+      padding:8px 10px;font-size:12px;font-weight:900;
+      display:flex;align-items:center;justify-content:space-between;gap:8px
+    }
+
+    .meta-value{
+      padding:8px 10px;
+      font-size:12.5px;
+      display:flex;
+      align-items:center;
+      gap:8px;
+    }
+    .meta-value input,
+    .meta-value select{
+      width:100%;
+      min-width:0;
+    }
+
+    .section-title{
+      padding:10px 14px;background:var(--panel);border-bottom:1px solid var(--border);
+      font-weight:900;font-size:13px;display:flex;justify-content:space-between;gap:10px
+    }
+
+    table{width:100%;border-collapse:collapse}
+    th, td{border:1px solid var(--border);padding:8px 8px;font-size:12.5px;vertical-align:top}
+    th{background:var(--head);font-weight:900;font-size:12px}
+    td input, td textarea{border:none;padding:0;border-radius:0;background:transparent;font-size:12.5px}
+    td textarea{min-height:34px}
+    td.num{white-space:nowrap;text-align:center}
+    td.money{white-space:nowrap;text-align:left;direction:ltr}
+    td.center{text-align:center}
+
+    .tbl-actions{
+      padding:10px 14px;display:flex;gap:8px;flex-wrap:wrap;
+      border-top:1px solid var(--border);background:#fff
+    }
+
+    .totals{
+      display:grid;grid-template-columns:1fr 1fr;gap:0;border-top:1px solid var(--border);
+    }
+    .totline{
+      display:grid;grid-template-columns:1fr 180px;
+      border-bottom:1px solid var(--border);min-height:36px
+    }
+    .totline:last-child{border-bottom:none}
+    .totlabel{
+      padding:9px 12px;background:#fff;font-weight:900;font-size:12px;
+      display:flex;justify-content:space-between;gap:10px
+    }
+    .totval{padding:9px 12px;direction:ltr;text-align:left;white-space:nowrap;font-weight:900}
+    .hl .totlabel, .hl .totval{background:var(--accent)}
+
+    /* Notes */
+    .notes-print{
+      width:100%;min-height:90px;border:1px solid var(--border);border-radius:10px;
+      padding:10px 12px;line-height:1.6;white-space:pre-wrap;word-break:break-word;
+      background:#fff;font-weight:650;
+    }
+    .notes-input{
+      width:100%;min-height:90px;border:1px solid var(--border);border-radius:10px;
+      padding:10px 12px;line-height:1.6;resize:vertical;font-weight:650;
+    }
+
+    /* تواريخ نصية إنجليزية فقط */
+    .date-en{
+      direction:ltr;
+      text-align:left;
+      unicode-bidi:plaintext;
+      font-variant-numeric: lining-nums;
+      font-feature-settings: "tnum" 1, "lnum" 1;
+      letter-spacing: .2px;
+    }
+
+    @media print{
+      body{background:#fff}
+      .topbar, .layout > .card, .tbl-actions{display:none !important;}
+      .layout{grid-template-columns:1fr}
+      .sheet-wrap{padding:0}
+      .sheet{border:none}
+      .notes-input{display:none !important;}
+      .notes-print{display:block !important;}
+
+      /* ✅ (1) إصلاح قص معلومات اليسار/اليمين في الهيدر وقت الطباعة (A4) */
+      .inv-header{
+        grid-template-columns: 1.2fr 260px 1.2fr !important; /* كان 420px */
+        gap:12px !important;
+        padding:12px 18px !important; /* كان 44px */
+      }
+      .brandbox{height:140px !important;}
+      .supplier-box{font-size:12px !important;}
+      .supplier-box.en{
+        overflow-wrap:anywhere;
+        word-break:normal;
+      }
+
+      /* ✅ (2) إخفاء × وعمود الحذف في PDF فقط - بطريقة رسمية */
+      .btnDel{display:none !important;}
+      th.col-actions, td.col-actions{display:none !important;}
+
+      @page{size:A4; margin:10mm}
+    }
+  </style>
+</head>
+
+<body>
+  <div class="app">
+    <div class="topbar">
+      <div class="title">
+        <h1>Tax Invoice / فاتورة ضريبية</h1>
+        <p>اطبع واحفظ PDF مباشرة من المتصفح.</p>
+      </div>
+      <div class="actions">
+        <button class="primary" id="btnPrint">طباعة / حفظ PDF</button>
+        <button id="btnNewNumber">توليد رقم مستند</button>
+        <button id="btnReset" class="danger">مسح نموذج (بدون حذف الإعدادات)</button>
+      </div>
+      <div class="hint">فعّل Background graphics في الطباعة لظهور التظليل.</div>
+    </div>
+
+    <div class="layout">
+
+      <!-- SETTINGS -->
+      <div class="card">
+        <div class="card-h">
+          <b>الإعدادات</b>
+          <span class="mini">محفوظة على نفس المتصفح</span>
+        </div>
+        <div class="card-b">
+          <div class="grid2">
+            <div>
+              <label>اسم المنشأة (عربي)</label>
+              <input id="s_name_ar" />
+            </div>
+            <div>
+              <label>Company Name (English)</label>
+              <input id="s_name_en" class="ltr" />
+            </div>
+          </div>
+
+          <div style="margin-top:10px">
+            <label>وصف/نشاط (عربي)</label>
+            <textarea id="s_desc_ar"></textarea>
+          </div>
+          <div style="margin-top:10px">
+            <label>Description (English)</label>
+            <textarea id="s_desc_en" class="ltr"></textarea>
+          </div>
+
+          <div class="grid2" style="margin-top:10px">
+            <div>
+              <label>المدينة</label>
+              <input id="s_city" />
+            </div>
+            <div>
+              <label>Country</label>
+              <input id="s_country" class="ltr" />
+            </div>
+          </div>
+
+          <div class="grid2" style="margin-top:10px">
+            <div>
+              <label>Email (البريد الإلكتروني)</label>
+              <input id="s_email" class="ltr" />
+            </div>
+            <div>
+              <label>License/Policy ID (رقم السجل)</label>
+              <input id="s_license" class="ltr" />
+            </div>
+          </div>
+
+          <div style="margin-top:10px">
+            <label>الشعار</label>
+            <input id="s_logo" type="file" accept="image/*" />
+          </div>
+
+          <div class="row" style="margin-top:12px">
+            <button id="btnSaveSettings" class="primary">حفظ الإعدادات</button>
+            <button id="btnClearSettings">مسح الإعدادات</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- INVOICE -->
+      <div class="sheet-wrap">
+        <div class="sheet" id="sheet">
+
+          <!-- Header -->
+          <div class="inv-header">
+
+            <!-- AR (Right) -->
+            <div class="supplier-box ar">
+              <span class="line name" id="v_s_name_ar">—</span>
+              <span class="line" id="v_s_desc_ar">—</span>
+              <span class="line" id="v_s_place_ar">—</span>
+              <span class="line"><b>البريد الإلكتروني:</b> <span id="v_s_email_ar">—</span></span>
+              <span class="line"><b>رقم السجل:</b> <span id="v_s_license_ar">—</span></span>
+            </div>
+
+            <div class="brandbox" title="Logo">
+              <img id="v_logo_img" alt="Logo" style="display:none" />
+              <div class="ph" id="v_logo_ph">LOGO</div>
+            </div>
+
+            <!-- EN (Left) -->
+            <div class="supplier-box en">
+              <span class="line name" id="v_s_name_en">—</span>
+              <span class="line" id="v_s_desc_en">—</span>
+              <span class="line" id="v_s_place_en">—</span>
+              <span class="line"><b>Email:</b> <span id="v_s_email">—</span></span>
+              <span class="line"><b>License/Policy ID:</b> <span id="v_s_license">—</span></span>
+            </div>
+          </div>
+
+          <!-- Title -->
+          <div class="inv-title">
+            <p class="ar" id="doc_title_ar">فاتورة ضريبية</p>
+            <p class="en ltr" id="doc_title_en">Tax Invoice</p>
+          </div>
+
+          <!-- Meta -->
+          <div class="meta-grid">
+            <div>
+              <div class="meta-row">
+                <div class="meta-label"><span>Type</span><span class="muted">النوع</span></div>
+                <div class="meta-value">
+                  <select id="i_type" class="ltr" style="max-width:280px">
+                    <option value="tax">Tax Invoice</option>
+                    <option value="simplified">Simplified Tax Invoice</option>
+                    <option value="quote">Quotation</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="meta-row">
+                <div class="meta-label"><span>Number</span><span class="muted">رقم المستند</span></div>
+                <div class="meta-value"><input id="i_number" class="ltr" /></div>
+              </div>
+
+              <div class="meta-row">
+                <div class="meta-label"><span>Issue Date</span><span class="muted">تاريخ الإصدار</span></div>
+                <div class="meta-value">
+                  <input id="i_issue" class="date-en" inputmode="numeric" placeholder="YYYY-MM-DD" />
+                </div>
+              </div>
+
+              <div class="meta-row">
+                <div class="meta-label"><span>Due Date</span><span class="muted">تاريخ الاستحقاق</span></div>
+                <div class="meta-value">
+                  <input id="i_due" class="date-en" inputmode="numeric" placeholder="YYYY-MM-DD" />
+                </div>
+              </div>
+
+              <div class="meta-row">
+                <div class="meta-label"><span>VAT Number</span><span class="muted">رقم تسجيل ضريبة القيمة</span></div>
+                <div class="meta-value"><input id="c_vat" class="ltr" /></div>
+              </div>
+            </div>
+
+            <div>
+              <div class="meta-row">
+                <div class="meta-label"><span>Customer</span><span class="muted">عميل</span></div>
+                <div class="meta-value muted">—</div>
+              </div>
+
+              <div class="meta-row">
+                <div class="meta-label"><span>Name</span><span class="muted">الاسم</span></div>
+                <div class="meta-value"><input id="c_name" /></div>
+              </div>
+
+              <div class="meta-row">
+                <div class="meta-label"><span>City</span><span class="muted">المدينة</span></div>
+                <div class="meta-value"><input id="c_city" /></div>
+              </div>
+
+              <div class="meta-row">
+                <div class="meta-label"><span>Country</span><span class="muted">البلد</span></div>
+                <div class="meta-value"><input id="c_country" /></div>
+              </div>
+
+              <div class="meta-row">
+                <div class="meta-label"><span>Other Buyer ID</span><span class="muted">معرف آخر للعميل</span></div>
+                <div class="meta-value"><input id="c_other" class="ltr" /></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Items -->
+          <div class="section-title">
+            <span>البنود / Items</span>
+            <span class="muted small"></span>
+          </div>
+
+          <div style="padding:0 14px 14px;">
+            <table id="itemsTable">
+              <thead>
+                <tr>
+                  <th style="width:28%">Description<br><span class="muted">الوصف</span></th>
+                  <th style="width:10%">Quantity<br><span class="muted">الكمية</span></th>
+                  <th style="width:12%">Unit Price<br><span class="muted">سعر الوحدة</span></th>
+                  <th style="width:14%">Taxable Amount<br><span class="muted">المبلغ الخاضع</span></th>
+                  <th style="width:8%">Tax<br><span class="muted">الضريبة</span></th>
+                  <th style="width:14%">Tax Amount<br><span class="muted">مبلغ الضريبة</span></th>
+                  <th style="width:14%">Total<br><span class="muted">الإجمالي</span></th>
+                  <th class="col-actions" style="width:6%">—</th>
+                </tr>
+              </thead>
+              <tbody id="itemsBody"></tbody>
+            </table>
+          </div>
+
+          <div class="tbl-actions">
+            <button id="btnAddRow">+ إضافة سطر</button>
+            <button id="btnAddSample">إضافة مثال</button>
+          </div>
+
+          <!-- Totals -->
+          <div class="section-title">
+            <span>الإجماليات / Totals</span>
+            <span class="muted small">العملة: SAR</span>
+          </div>
+
+          <div class="totals">
+            <div>
+              <div class="totline hl">
+                <div class="totlabel">
+                  <span>Total (Excluding VAT)</span>
+                  <span class="muted">الإجمالي (غير شامل الضريبة)</span>
+                </div>
+                <div class="totval" id="t_subtotal">0.00 SR</div>
+              </div>
+
+              <div class="totline">
+                <div class="totlabel">
+                  <span>Discount</span>
+                  <span class="muted">مجموع الخصومات</span>
+                </div>
+                <div class="totval">
+                  <input id="t_discount" class="ltr" style="width:100%; border:1px solid var(--border); border-radius:10px; padding:7px 9px; font-weight:900;" value="0" />
+                </div>
+              </div>
+
+              <div class="totline">
+                <div class="totlabel">
+                  <span>Total VAT</span>
+                  <span class="muted">ضريبة قيمة مضافة</span>
+                </div>
+                <div class="totval" id="t_vat">0.00 SR</div>
+              </div>
+
+              <div class="totline hl">
+                <div class="totlabel">
+                  <span>Total (Including VAT)</span>
+                  <span class="muted">المجموع (شامل الضريبة)</span>
+                </div>
+                <div class="totval" id="t_total">0.00 SR</div>
+              </div>
+            </div>
+
+            <div>
+              <div class="totline">
+                <div class="totlabel">
+                  <span>VAT Rate</span>
+                  <span class="muted">نسبة الضريبة</span>
+                </div>
+                <div class="totval">15%</div>
+              </div>
+
+              <div class="totline" style="grid-template-columns: 1fr;">
+                <div class="totlabel">
+                  <span>Notes</span>
+                  <span class="muted">ملاحظات</span>
+                </div>
+              </div>
+              <div style="padding:10px 12px; border-bottom:1px solid var(--border);">
+                <textarea id="i_notes" class="notes-input"></textarea>
+                <div id="i_notes_print" class="notes-print" style="display:none;"></div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+<script>
+  const VAT_RATE = 0.15;
+  const SR = " SR";
+  const $ = (id)=>document.getElementById(id);
+
+  const SETTINGS_KEY = "inv_settings_final_v2";
+  const LOGO_KEY = "inv_logo_final_v2";
+  const NUM_KEY = "inv_last_docno_final_v2";
+
+  function normalizeDigitsToEnglish(str){
+    if(!str) return "";
+    const map = {
+      "٠":"0","١":"1","٢":"2","٣":"3","٤":"4","٥":"5","٦":"6","٧":"7","٨":"8","٩":"9",
+      "۰":"0","۱":"1","۲":"2","۳":"3","۴":"4","۵":"5","۶":"6","۷":"7","۸":"8","۹":"9"
+    };
+    return String(str).replace(/[٠-٩۰-۹]/g, ch => map[ch] ?? ch);
+  }
+
+  function attachEnglishDigitNormalizer(input){
+    const handler = ()=>{
+      const v = input.value;
+      const n = normalizeDigitsToEnglish(v);
+      if(n !== v) input.value = n;
+    };
+    input.addEventListener("input", handler);
+    input.addEventListener("change", handler);
+    input.addEventListener("blur", handler);
+  }
+
+  function setDocTitles(){
+    const v = $("i_type").value;
+    if(v === "tax"){
+      $("doc_title_ar").textContent = "فاتورة ضريبية";
+      $("doc_title_en").textContent = "Tax Invoice";
+    }else if(v === "simplified"){
+      $("doc_title_ar").textContent = "فاتورة ضريبية مبسطة";
+      $("doc_title_en").textContent = "Simplified Tax Invoice";
+    }else{
+      $("doc_title_ar").textContent = "عرض سعر";
+      $("doc_title_en").textContent = "Quotation";
+    }
+  }
+
+  function loadSettings(){
+    const raw = localStorage.getItem(SETTINGS_KEY);
+    if(raw){
+      try{
+        const s = JSON.parse(raw);
+        $("s_name_ar").value = s.name_ar || "";
+        $("s_name_en").value = s.name_en || "";
+        $("s_desc_ar").value = s.desc_ar || "";
+        $("s_desc_en").value = s.desc_en || "";
+        $("s_city").value = s.city || "";
+        $("s_country").value = s.country || "";
+        $("s_email").value = s.email || "";
+        $("s_license").value = s.license || "";
+      }catch(e){}
+    }
+    const logo = localStorage.getItem(LOGO_KEY);
+    if(logo){ setLogo(logo); } else { setLogo(null); }
+    renderSettingsToInvoice();
+  }
+
+  function saveSettings(){
+    const s = {
+      name_ar: $("s_name_ar").value.trim(),
+      name_en: $("s_name_en").value.trim(),
+      desc_ar: $("s_desc_ar").value.trim(),
+      desc_en: $("s_desc_en").value.trim(),
+      city: $("s_city").value.trim(),
+      country: $("s_country").value.trim(),
+      email: $("s_email").value.trim(),
+      license: $("s_license").value.trim()
+    };
+    localStorage.setItem(SETTINGS_KEY, JSON.stringify(s));
+    renderSettingsToInvoice();
+    alert("تم حفظ الإعدادات");
+  }
+
+  function clearSettings(){
+    localStorage.removeItem(SETTINGS_KEY);
+    localStorage.removeItem(LOGO_KEY);
+    ["s_name_ar","s_name_en","s_desc_ar","s_desc_en","s_city","s_country","s_email","s_license"].forEach(id=>$(id).value="");
+    $("s_logo").value = "";
+    setLogo(null);
+    renderSettingsToInvoice();
+    alert("تم مسح الإعدادات");
+  }
+
+  function renderSettingsToInvoice(){
+    const nameAr = $("s_name_ar").value || "—";
+    const nameEn = $("s_name_en").value || "—";
+    const descAr = $("s_desc_ar").value || "—";
+    const descEn = $("s_desc_en").value || "—";
+    const city = $("s_city").value || "—";
+    const country = $("s_country").value || "—";
+    const email = $("s_email").value || "—";
+    const license = $("s_license").value || "—";
+
+    $("v_s_name_ar").textContent = nameAr;
+    $("v_s_desc_ar").textContent = descAr;
+    $("v_s_place_ar").textContent = (country==="—") ? city : (city + "، " + country);
+    $("v_s_email_ar").textContent = email;
+    $("v_s_license_ar").textContent = license;
+
+    $("v_s_name_en").textContent = nameEn;
+    $("v_s_desc_en").textContent = descEn;
+    $("v_s_place_en").textContent = (country==="—") ? city : (city + ", " + country);
+    $("v_s_email").textContent = email;
+    $("v_s_license").textContent = license;
+  }
+
+  function setLogo(dataUrl){
+    const img = $("v_logo_img");
+    const ph = $("v_logo_ph");
+    if(dataUrl){
+      img.src = dataUrl;
+      img.style.display = "block";
+      ph.style.display = "none";
+    }else{
+      img.removeAttribute("src");
+      img.style.display = "none";
+      ph.style.display = "block";
+    }
+  }
+
+  $("btnSaveSettings").addEventListener("click", saveSettings);
+  $("btnClearSettings").addEventListener("click", clearSettings);
+
+  $("s_logo").addEventListener("change", (e)=>{
+    const f = e.target.files && e.target.files[0];
+    if(!f) return;
+    const reader = new FileReader();
+    reader.onload = ()=>{
+      const dataUrl = reader.result;
+      localStorage.setItem(LOGO_KEY, dataUrl);
+      setLogo(dataUrl);
+      alert("تم حفظ الشعار");
+    };
+    reader.readAsDataURL(f);
+  });
+
+  function money(n){
+    const v = (isFinite(n) ? n : 0);
+    return v.toLocaleString("en-US", {minimumFractionDigits:2, maximumFractionDigits:2}) + SR;
+  }
+  function toNum(x){
+    if(x === null || x === undefined) return 0;
+    const s = String(x).replace(/,/g,"").trim();
+    const n = parseFloat(s);
+    return isFinite(n) ? n : 0;
+  }
+
+  function addRow({desc="", qty=1, price=0}={}){
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td><textarea class="desc">${desc}</textarea></td>
+      <td class="num"><input class="qty ltr" value="${qty}" /></td>
+      <td class="money"><input class="price ltr" value="${price}" /></td>
+      <td class="money"><span class="taxable">0.00 SR</span></td>
+      <td class="center"><span class="tax">15%</span></td>
+      <td class="money"><span class="taxamt">0.00 SR</span></td>
+      <td class="money"><span class="total">0.00 SR</span></td>
+      <td class="center col-actions"><button class="danger btnDel" title="حذف">×</button></td>
+    `;
+    tr.querySelector(".btnDel").addEventListener("click", ()=>{ tr.remove(); recalc(); });
+    ["input","keyup","change"].forEach(evt=>{
+      tr.querySelector(".qty").addEventListener(evt, recalc);
+      tr.querySelector(".price").addEventListener(evt, recalc);
+      tr.querySelector(".desc").addEventListener(evt, recalc);
+    });
+    $("itemsBody").appendChild(tr);
+    recalc();
+  }
+
+  function recalc(){
+    let subtotal = 0, vatTotal = 0;
+    [...$("itemsBody").querySelectorAll("tr")].forEach(tr=>{
+      const qty = toNum(tr.querySelector(".qty").value);
+      const price = toNum(tr.querySelector(".price").value);
+      const taxable = qty * price;
+      const taxamt = taxable * VAT_RATE;
+      const lineTotal = taxable + taxamt;
+
+      tr.querySelector(".taxable").textContent = money(taxable);
+      tr.querySelector(".taxamt").textContent = money(taxamt);
+      tr.querySelector(".total").textContent = money(lineTotal);
+
+      subtotal += taxable; vatTotal += taxamt;
+    });
+    const discount = toNum($("t_discount").value);
+    const total = Math.max(0, subtotal - discount + vatTotal);
+    $("t_subtotal").textContent = money(subtotal);
+    $("t_vat").textContent = money(vatTotal);
+    $("t_total").textContent = money(total);
+  }
+
+  $("btnAddRow").addEventListener("click", ()=>addRow());
+  $("btnAddSample").addEventListener("click", ()=>addRow({desc:"خدمة", qty:1, price:100}));
+  $("t_discount").addEventListener("input", recalc);
+
+  function genDocNumber(){
+    let n = parseInt(localStorage.getItem(NUM_KEY) || "0", 10);
+    if(!isFinite(n)) n = 0;
+    n += 1;
+    localStorage.setItem(NUM_KEY, String(n));
+    const padded = String(n).padStart(6,"0");
+    const t = $("i_type").value;
+    const prefix = (t==="quote") ? "QUO" : (t==="simplified" ? "SINV" : "INV");
+    return `${prefix}-${padded}`;
+  }
+  $("btnNewNumber").addEventListener("click", ()=>{ $("i_number").value = genDocNumber(); });
+
+  function syncNotesForPrint(){
+    const txt = ($("i_notes").value || "").trim();
+    $("i_notes_print").textContent = txt || " ";
+  }
+
+  $("btnPrint").addEventListener("click", ()=>{
+    $("i_issue").value = normalizeDigitsToEnglish($("i_issue").value);
+    $("i_due").value = normalizeDigitsToEnglish($("i_due").value);
+    syncNotesForPrint();
+    window.print();
+  });
+
+  $("btnReset").addEventListener("click", ()=>{
+    if(!confirm("مسح بيانات المستند الحالي؟ (الإعدادات تبقى محفوظة)")) return;
+    $("i_type").value = "tax";
+    setDocTitles();
+    ["i_number","i_due","c_name","c_city","c_country","c_vat","c_other","i_notes"].forEach(id=>$(id).value="");
+    $("t_discount").value = "0";
+    $("itemsBody").innerHTML = "";
+    addRow();
+    recalc();
+  });
+
+  $("i_type").addEventListener("change", ()=>{ setDocTitles(); });
+
+  function init(){
+    loadSettings();
+    setDocTitles();
+
+    const iso = new Date().toISOString().slice(0,10);
+    $("i_issue").value = iso;
+
+    attachEnglishDigitNormalizer($("i_issue"));
+    attachEnglishDigitNormalizer($("i_due"));
+
+    $("itemsBody").innerHTML = "";
+    addRow();
+    recalc();
+  }
+
+  init();
+
+  $("btnSaveSettings").addEventListener("click", saveSettings);
+  $("btnClearSettings").addEventListener("click", clearSettings);
+</script>
+</body>
+</html>
+'></iframe>
+</div>
+
+<div id="expenses" class="tab-content">
+  <iframe srcdoc='<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>سجل المصاريف التشغيلية</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+<style>
+@import url(&apos;https://fonts.googleapis.com/css2?family=Cairo:wght@500;700&display=swap&apos;);
+
+:root{
+  --main:#2E2E2E;
+  --accent:#9A7B4F;
+  --bg:#F7F5F2;
+  --line:#DDD;
+}
+
+*{box-sizing:border-box;font-family:&apos;Cairo&apos;,sans-serif}
+
+body{
+  background:var(--bg);
+  margin:0;
+  padding:15px;
+}
+
+.wrap{
+  max-width:900px;
+  margin:auto;
+}
+
+.page{
+  background:#fff;
+  padding:35px;
+  border-radius:12px;
+  border:1px solid var(--line);
+}
+
+.header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:2px solid var(--accent);
+  padding-bottom:10px;
+  margin-bottom:20px;
+}
+
+.logo{
+  max-height:90px;
+}
+
+.upload-box{
+  font-size:13px;
+  margin-top:5px;
+}
+
+h1{
+  text-align:center;
+  color:var(--main);
+  margin-bottom:25px;
+  font-weight:700;
+}
+
+table{
+  width:100%;
+  border-collapse:collapse;
+  margin-bottom:20px;
+}
+
+th,td{
+  border:1px solid var(--line);
+  padding:10px;
+  text-align:center;
+  font-size:14px;
+}
+
+th{
+  background:#F2EFEA;
+  font-weight:700;
+}
+
+input{
+  width:100%;
+  border:none;
+  text-align:center;
+  background:transparent;
+}
+
+.actions{
+  display:flex;
+  gap:10px;
+  margin-bottom:20px;
+}
+
+button{
+  flex:1;
+  padding:12px;
+  border:none;
+  border-radius:8px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.btn-add{background:#444;color:#fff}
+.btn-remove{background:#E57373;color:#fff}
+.btn-save{background:#2E7D32;color:#fff}
+
+.total{
+  display:flex;
+  justify-content:space-between;
+  padding:15px;
+  background:#F2EFEA;
+  border-radius:8px;
+  font-weight:bold;
+}
+
+@media print{
+  .actions,.upload-box{display:none}
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrap">
+<div class="page" id="report">
+
+<div class="header">
+  <div>
+    <img id="logoPreview" class="logo" src="">
+    <div class="upload-box" id="ignore-pdf">
+      <input type="file" accept="image/*" onchange="loadLogo(event)">
+    </div>
+  </div>
+  <div style="text-align:left;font-size:13px">
+    تاريخ الإصدار:<br>
+    <span id="todayDate"></span>
+  </div>
+</div>
+
+<h1>سجل المصاريف التشغيلية اليومية</h1>
+
+<table>
+<tr>
+  <th>من تاريخ</th>
+  <td><input type="date"></td>
+  <th>إلى تاريخ</th>
+  <td><input type="date"></td>
+</tr>
+<tr>
+  <th>اسم القروب</th>
+  <td><input type="text"></td>
+  <th>عدد القروب</th>
+  <td><input type="number"></td>
+</tr>
+<tr>
+  <th>الرئيس</th>
+  <td><input type="text"></td>
+</tr>
+</table>
+
+<div class="actions" id="ignore-pdf">
+  <button class="btn-add" onclick="addRow()">إضافة صف</button>
+  <button class="btn-remove" onclick="removeRow()">حذف صف</button>
+  <button class="btn-save" id="saveBtn" onclick="downloadPDF()">حفظ PDF</button>
+</div>
+
+<table id="itemsTable">
+<thead>
+<tr>
+  <th style="width:40px">#</th>
+  <th>الوصف التفصيلي</th>
+  <th style="width:120px">المبلغ</th>
+</tr>
+</thead>
+<tbody></tbody>
+</table>
+
+<div class="total">
+  <span>الإجمالي النهائي</span>
+  <span id="grandTotal">0.00 ريال</span>
+</div>
+
+</div>
+</div>
+
+<script>
+
+document.getElementById(&apos;todayDate&apos;)
+.innerText=new Date().toLocaleDateString(&apos;ar-SA&apos;);
+
+function loadLogo(event){
+  const reader=new FileReader();
+  reader.onload=function(){
+    document.getElementById(&apos;logoPreview&apos;).src=reader.result;
+  }
+  reader.readAsDataURL(event.target.files[0]);
+}
+
+function updateNumbers(){
+  document.querySelectorAll(&apos;#itemsTable tbody tr&apos;)
+  .forEach((row,i)=>row.cells[0].innerText=i+1);
+}
+
+function addRow(){
+  const tb=document.querySelector(&apos;#itemsTable tbody&apos;);
+  const r=tb.insertRow();
+  r.innerHTML=`
+    <td></td>
+    <td><input type="text"></td>
+    <td><input type="number" class="amt" oninput="sum()"></td>`;
+  updateNumbers();
+}
+
+function removeRow(){
+  const tb=document.querySelector(&apos;#itemsTable tbody&apos;);
+  if(tb.rows.length>0){tb.deleteRow(-1);sum();updateNumbers();}
+}
+
+function sum(){
+  let s=0;
+  document.querySelectorAll(&apos;.amt&apos;).forEach(i=>{
+    s+=parseFloat(i.value)||0;
+  });
+  document.getElementById(&apos;grandTotal&apos;)
+  .innerText=s.toFixed(2)+" ريال";
+}
+
+async function downloadPDF(){
+
+  const element=document.getElementById(&apos;report&apos;);
+  const btn=document.getElementById(&apos;saveBtn&apos;);
+  const actions=document.querySelectorAll(&apos;#ignore-pdf&apos;);
+
+  btn.innerText="جاري الحفظ...";
+  actions.forEach(a=>a.style.display=&apos;none&apos;);
+
+  await document.fonts.ready; // ينتظر تحميل الخط
+  await new Promise(r=>setTimeout(r,300)); // مهم للجوال
+
+  const opt={
+    margin:10,
+    filename:&apos;سجل_المصاريف.pdf&apos;,
+    image:{type:&apos;jpeg&apos;,quality:1},
+    html2canvas:{
+      scale:2,
+      useCORS:true,
+      scrollX:0,
+      scrollY:0
+    },
+    jsPDF:{
+      unit:&apos;mm&apos;,
+      format:&apos;a4&apos;,
+      orientation:&apos;portrait&apos;
+    }
+  };
+
+  html2pdf().set(opt).from(element).save().then(()=>{
+    actions.forEach(a=>a.style.display=&apos;flex&apos;);
+    btn.innerText="حفظ PDF";
+  });
+}
+
+for(let i=0;i<5;i++) addRow();
+
+</script>
+
+</body>
+</html>'></iframe>
+</div>
+
+<script>
+function showTab(id,btn){
+  document.querySelectorAll(".tab-content").forEach(t=>t.classList.remove("active"));
+  document.querySelectorAll(".tabs button").forEach(b=>b.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+  btn.classList.add("active");
+}
+</script>
+
+</body>
+</html>
